@@ -1,0 +1,345 @@
+/* Basic Reset & Box-Sizing */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f7f6; /* Light background for a clean look */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* Header */
+.main-header {
+    background-color: #ffffff; /* White header */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    padding: 1rem 0;
+    margin-bottom: 2rem;
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.main-header .logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #3f51b5; /* Primary brand color */
+    text-decoration: none;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem; /* Space between nav items */
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+    padding: 0.5rem 0;
+    transition: color 0.3s ease;
+}
+
+.main-nav a:hover,
+.main-nav a:focus {
+    color: #3f51b5;
+}
+
+/* Main Content Area */
+.main-content {
+    flex-grow: 1; /* Allows main content to expand and push footer down */
+    padding-bottom: 2rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+/* CRUD Specific Styles */
+.crud-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+}
+
+.crud-header h1 {
+    margin-bottom: 0;
+    font-size: 2rem;
+}
+
+/* ===================================== */
+/* ========= PRETTIER BUTTONS ========== */
+/* ===================================== */
+
+.btn {
+    /* Base styles for all buttons */
+    display: inline-flex; /* Use flexbox for vertical alignment if needed, also centers icon + text */
+    align-items: center; /* Vertically align content */
+    justify-content: center; /* Horizontally align content */
+    padding: 0.75rem 1.5rem; /* More generous padding */
+    border: 1px solid transparent; /* Consistent border for all, transparent by default */
+    border-radius: 8px; /* Slightly more rounded corners */
+    cursor: pointer;
+    font-size: 1rem; /* Slightly larger font */
+    font-weight: 600; /* Bolder text */
+    text-align: center;
+    text-decoration: none; /* Remove underline from links */
+    line-height: 1; /* Ensure consistent height regardless of font */
+    transition: background-color 0.3s ease, color 0.3s ease,
+        border-color 0.3s ease, box-shadow 0.3s ease;
+    -webkit-appearance: none; /* Reset for consistency across browsers */
+    -moz-appearance: none;
+    appearance: none;
+    user-select: none; /* Prevent text selection */
+    gap: 0.5rem; /* Space between text and optional icon */
+}
+
+/* Hover/Focus States for all buttons */
+.btn:hover,
+.btn:focus {
+    outline: none; /* Remove default focus outline */
+    transform: translateY(-1px); /* Subtle lift effect */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow on hover */
+}
+
+.btn:active {
+    transform: translateY(0); /* "Press down" effect */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Primary Button - For main actions like "Add New" */
+.btn-primary {
+    background-color: #3f51b5; /* Primary blue */
+    color: #ffffff;
+    border-color: #3f51b5;
+}
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: #303f9f; /* Darker blue */
+    border-color: #303f9f;
+}
+
+/* Secondary Button - For less emphasized actions, or outlined variant */
+.btn-secondary {
+    background-color: #ffffff;
+    color: #555;
+    border-color: #dcdcdc; /* Light grey border */
+}
+.btn-secondary:hover,
+.btn-secondary:focus {
+    background-color: #f0f0f0;
+    border-color: #b0b0b0;
+    color: #333;
+}
+
+/* Info Button - For viewing details */
+.btn-info {
+    background-color: #2196f3; /* Blue */
+    color: #ffffff;
+    border-color: #2196f3;
+}
+.btn-info:hover,
+.btn-info:focus {
+    background-color: #1976d2;
+    border-color: #1976d2;
+}
+
+/* Warning Button - For editing */
+.btn-warning {
+    background-color: #ffc107; /* Orange */
+    color: #333333; /* Dark text for contrast */
+    border-color: #ffc107;
+}
+.btn-warning:hover,
+.btn-warning:focus {
+    background-color: #ffb300;
+    border-color: #ffb300;
+}
+
+/* Danger Button - For destructive actions like deleting */
+.btn-danger {
+    background-color: #f44336; /* Red */
+    color: #ffffff;
+    border-color: #f44336;
+}
+.btn-danger:hover,
+.btn-danger:focus {
+    background-color: #d32f2f;
+    border-color: #d32f2f;
+}
+
+/* ===================================== */
+/* ========= SMALL BUTTONS ============= */
+/* ===================================== */
+.btn-sm {
+    padding: 0.5rem 1rem; /* Smaller padding */
+    font-size: 0.85rem; /* Smaller font size */
+    border-radius: 6px; /* Slightly less rounded for smaller size */
+    font-weight: 500; /* Slightly less bold */
+    gap: 0.3rem; /* Smaller gap for icons */
+}
+
+.btn-sm:hover,
+.btn-sm:focus {
+    transform: translateY(-0.5px); /* Less pronounced lift */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Smaller shadow */
+}
+
+.btn-sm:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Forms */
+form {
+    margin-top: 1rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #555;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    color: #333;
+    background-color: #fff;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+    border-color: #3f51b5;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.2);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Tables */
+.table-responsive {
+    overflow-x: auto; /* Ensures table is scrollable on small screens */
+    margin-top: 1.5rem;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    border-radius: 6px;
+    overflow: hidden; /* For rounded corners to apply correctly */
+}
+
+.data-table th,
+.data-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.data-table thead {
+    background-color: #fafafa;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.data-table th {
+    font-weight: 600;
+    color: #555;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+.table-actions {
+    display: flex;
+    gap: 0.5rem;
+    white-space: nowrap; /* Prevent actions from wrapping */
+}
+
+/* Alerts/Messages */
+.alert {
+    padding: 1rem 1.5rem;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+.alert-success {
+    background-color: #e8f5e9; /* Light green */
+    color: #2e7d32; /* Dark green text */
+    border: 1px solid #a5d6a7;
+}
+
+.alert-error,
+.alert-danger {
+    background-color: #ffebee; /* Light red */
+    color: #c62828; /* Dark red text */
+    border: 1px solid #ef9a9a;
+}
+
+/* Footer */
+.main-footer {
+    background-color: #333;
+    color: #f0f0f0;
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+}
